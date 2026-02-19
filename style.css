@@ -1,0 +1,274 @@
+/* === БАЗОВЫЕ НАСТРОЙКИ === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-dark: #1a1a2e;
+    --bg-card: #16213e;
+    --accent: #e94560;
+    --accent-light: #ff6b6b;
+    --success: #4ecca3;
+    --text: #eaeaea;
+    --text-muted: #a0a0a0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 20px;
+}
+
+/* === ШАПКА === */
+.header {
+    background: linear-gradient(135deg, var(--bg-card) 0%, #0f3460 100%);
+    padding: 20px;
+    border-radius: 0 0 20px 20px;
+    margin-bottom: 20px;
+}
+
+.avatar {
+    width: 60px;
+    height: 60px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.username {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.level {
+    color: var(--accent-light);
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.xp-bar {
+    height: 20px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.xp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-light));
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+.xp-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12px;
+    font-weight: bold;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+/* === КНОПКИ === */
+.menu-btn {
+    width: 100%;
+    padding: 16px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 12px;
+    background: var(--bg-card);
+    color: var(--text);
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.menu-btn:hover, .menu-btn:active {
+    background: #0f3460;
+    transform: translateY(-2px);
+}
+
+.menu-btn.primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-light));
+    font-size: 18px;
+    font-weight: bold;
+    justify-content: center;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 0 10px;
+}
+
+/* === ЭКРАНЫ === */
+.screen {
+    padding: 20px;
+    animation: fadeIn 0.3s ease;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* === ВЫБОР УПРАЖНЕНИЯ === */
+.exercise-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.ex-btn {
+    padding: 20px 10px;
+    border: 2px solid var(--bg-card);
+    border-radius: 12px;
+    background: var(--bg-card);
+    color: var(--text);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.ex-btn.selected {
+    border-color: var(--accent);
+    background: rgba(233, 69, 96, 0.2);
+}
+
+.count-input {
+    background: var(--bg-card);
+    padding: 20px;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.count-input label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--text-muted);
+}
+
+.count-input input[type="number"] {
+    width: 100%;
+    padding: 15px;
+    font-size: 24px;
+    text-align: center;
+    border: 2px solid #0f3460;
+    border-radius: 10px;
+    background: var(--bg-dark);
+    color: var(--text);
+    margin-bottom: 20px;
+}
+
+.video-upload {
+    margin: 20px 0;
+    padding: 20px;
+    border: 2px dashed var(--text-muted);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.video-upload input[type="file"] {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.hint {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+/* === КНОПКИ ДЕЙСТВИЙ === */
+.submit-btn {
+    width: 100%;
+    padding: 18px;
+    background: var(--success);
+    color: #000;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.back-btn {
+    width: 100%;
+    padding: 15px;
+    background: transparent;
+    color: var(--text-muted);
+    border: 2px solid var(--bg-card);
+    border-radius: 12px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+/* === КВЕСТЫ === */
+.quest-item {
+    background: var(--bg-card);
+    padding: 15px;
+    border-radius: 12px;
+    margin: 10px 0;
+    border-left: 4px solid var(--accent);
+}
+
+.quest-item.completed {
+    border-left-color: var(--success);
+    opacity: 0.7;
+}
+
+.quest-name {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.quest-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.quest-reward {
+    color: var(--accent-light);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* === УВЕДОМЛЕНИЯ === */
+.toast {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--bg-card);
+    padding: 15px 25px;
+    border-radius: 25px;
+    opacity: 0;
+    transition: all 0.3s;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
